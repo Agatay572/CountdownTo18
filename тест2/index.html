@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Таймер до 18 лет</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #dbdbdb;
+    color: rgb(0, 0, 0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    flex-direction: column;
+}
+
+h1 {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+h1:hover {
+    scale: (0.9);
+}
+
+input {
+    padding: 10px;
+    font-size: 16px;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    margin-left: 10px;
+    cursor: pointer;
+}
+
+#timer {
+    margin-top: 40px;
+    font-size: 28px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Сколько осталось до твоих 18?</h1>
+
+<div>
+    <input type="date" id="birthdate">
+    <button onclick="startTimer()">Посчитать</button>
+</div>
+
+<div id="timer"></div>
+
+<script>
+
+let interval;
+
+function startTimer() {
+    clearInterval(interval);
+
+    const birthInput = document.getElementById("birthdate").value;
+    if (!birthInput) return;
+
+    const birthDate = new Date(birthInput);
+    const targetDate = new Date(birthDate);
+    targetDate.setFullYear(targetDate.getFullYear() + 18);
+
+    interval = setInterval(() => {
+        const now = new Date();
+        const diff = targetDate - now;
+
+        if (diff <= 0) {
+            document.getElementById("timer").innerHTML = 
+                "🎉 Тебе уже есть 18!";
+            clearInterval(interval);
+            return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        document.getElementById("timer").innerHTML = `
+            ${days} дней <br>
+            ${hours} часов <br>
+            ${minutes} минут <br>
+            ${seconds} секунд
+        `;
+
+    }, 1000);
+}
+
+</script>
+
+</body>
+</html>
